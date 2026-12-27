@@ -66,6 +66,7 @@ Override Capybara finders:
 * `#allow_not_found`: diffing against a missing element will diff against `[[]]` instead of raising an exception.
 
 High-level declarative transformations:
+* `#discard_header_when_no_rows_found`: Treat a table containing only its header as empty. For example, `Chop.empty_table.diff!("table") { discard_header_when_no_rows_found }` accepts an empty body but still fails if a data row is present. As with `#header`, the first row is the header unless you supply one with `header { ... }`.
 * `#image`: Replaces the specified cell with the filename of the first image within it, stripped of path and cachebusters.
 
 Regex templates (opt‑in):

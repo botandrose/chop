@@ -316,6 +316,38 @@ describe Chop::Table do
           end
         end
 
+        describe "#discard_header_when_no_rows_found" do
+          let(:body) do
+            slim """
+              table.empty
+                thead
+                  tr: th Name
+                tbody
+              table.populated
+                thead
+                  tr: th Name
+                tbody
+                  tr: td Ada
+            """
+          end
+
+          it "treats a header without data rows as an empty table" do
+            described_class.diff! ".empty", table_from([[]]) do
+              discard_header_when_no_rows_found
+            end
+          end
+
+          it "keeps a lone header by default" do
+            described_class.diff! ".empty", table_from([["Name"]])
+          end
+
+          it "keeps the header when there is a single data row" do
+            described_class.diff! ".populated", table_from([["Name"], ["Ada"]]) do
+              discard_header_when_no_rows_found
+            end
+          end
+        end
+
         describe "#header" do
           context "with arity of 0" do
             context "with block arity of 1" do

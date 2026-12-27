@@ -127,6 +127,12 @@ module Chop
       @allow_not_found = true
     end
 
+    def discard_header_when_no_rows_found
+      transformation do |rows|
+        rows.one? ? [[]] : rows
+      end
+    end
+
     def to_a
       wait_for_idle! if @atomic
       freeze_page_scripts! if @atomic
